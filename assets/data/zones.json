@@ -1,0 +1,51 @@
+[
+  {
+    "id": "entryway",
+    "name": "Entryway",
+    "priority": 1,
+    "statusScore": 50.0,
+    "typicalDecayPerDay": 7.0
+  },
+  {
+    "id": "living_room",
+    "name": "Living Room",
+    "priority": 1,
+    "statusScore": 60.0,
+    "typicalDecayPerDay": 4.0
+  },
+  {
+    "id": "kitchen",
+    "name": "Kitchen",
+    "priority": 1,
+    "statusScore": 50.0,
+    "typicalDecayPerDay": 5.0
+  },
+  {
+    "id": "bathroom",
+    "name": "Bathroom",
+    "priority": 2,
+    "statusScore": 70.0,
+    "typicalDecayPerDay": 6.0
+  },
+  {
+    "id": "bedroom",
+    "name": "Bedroom",
+    "priority": 2,
+    "statusScore": 65.0,
+    "typicalDecayPerDay": 3.0
+  },
+  {
+    "id": "floors",
+    "name": "Floors (whole home)",
+    "priority": 2,
+    "statusScore": 55.0,
+    "typicalDecayPerDay": 4.0
+  },
+  {
+    "id": "laundry",
+    "name": "Laundry",
+    "priority": 3,
+    "statusScore": 60.0,
+    "typicalDecayPerDay": 3.0
+  }
+]

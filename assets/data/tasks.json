@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-01-17",
+  "modes": [
+    {
+      "id": "fresh",
+      "name": "Fresh Home",
+      "isPremium": false,
+      "description": "High-impact, low-time tasks to keep the home fresh and under control."
+    },
+    {
+      "id": "hotel5",
+      "name": "5-Star Hotel Home",
+      "isPremium": true,
+      "description": "Premium detail tasks and hotel-like standards for a polished home."
+    }
+  ],
+  "zones": [
+    {
+      "id": "entryway",
+      "name": "Entryway"
+    },
+    {
+      "id": "living_room",
+      "name": "Living Room"
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen"
+    },
+    {
+      "id": "bathroom",
+      "name": "Bathroom"
+    },
+    {
+      "id": "bedroom",
+      "name": "Bedroom"
+    },
+    {
+      "id": "floors",
+      "name": "Floors (whole home)"
+    },
+    {
+      "id": "laundry",
+      "name": "Laundry"
+    }
+  ],
+  "toolsCatalog": [
+    {
+      "id": "mf_color",
+      "name": "Color-coded microfiber cloth set",
+      "why": "Prevents cross-contamination between kitchen/bathroom/general areas."
+    },
+    {
+      "id": "apc",
+      "name": "All-purpose cleaner (surface-safe)",
+      "why": "Fast wipe-downs; choose a product suitable for your surfaces."
+    },
+    {
+      "id": "glass",
+      "name": "Glass cleaner (surface-safe)",
+      "why": "Streak-free mirrors/glass."
+    },
+    {
+      "id": "disinfect",
+      "name": "EPA-registered disinfectant (or equivalent)",
+      "why": "For high-touch points; follow label contact time (keep surface visibly wet)."
+    },
+    {
+      "id": "vac",
+      "name": "Vacuum (preferably cordless)",
+      "why": "Fast daily floors control."
+    },
+    {
+      "id": "broom",
+      "name": "Broom + dustpan",
+      "why": "Quick crumbs/hair pickup."
+    },
+    {
+      "id": "mop",
+      "name": "Microfiber mop",
+      "why": "Fast mopping with less water; good for frequent maintenance."
+    },
+    {
+      "id": "extend_duster",
+      "name": "Extendable duster",
+      "why": "Ceilings, vents, tops of cabinets without moving furniture."
+    },
+    {
+      "id": "squeegee",
+      "name": "Small shower squeegee",
+      "why": "Prevents shower glass/walls buildup in 30 seconds."
+    },
+    {
+      "id": "magic",
+      "name": "Melamine sponge (magic sponge)",
+      "why": "Spot marks on walls/doors; test first."
+    },
+    {
+      "id": "caddy",
+      "name": "Cleaning caddy",
+      "why": "Hotels reduce walking/time waste."
+    },
+    {
+      "id": "timer",
+      "name": "2/5/10 minute timer",
+      "why": "Makes micro-cleaning realistic and repeatable."
+    },
+    {
+      "id": "liner",
+      "name": "Trash liners",
+      "why": "Fast bin reset; smell control."
+    },
+    {
+      "id": "brush_toilet",
+      "name": "Toilet brush",
+      "why": "Targeted toilet cleaning."
+    },
+    {
+      "id": "wipes",
+      "name": "Disinfecting wipes (optional)",
+      "why": "Fast high-touch wipe-down; follow label directions."
+    },
+    {
+      "id": "laundry_basket",
+      "name": "Laundry basket / hamper",
+      "why": "One-basket reset method."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "F01",
+      "mode": "fresh",
+      "level": "core",
+      "title": "Entryway reset (shoes + keys + floor clear)",
+      "zoneId": "entryway",
+      "minutes": 5,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Align shoes",
+        "Clear floor of bags/items",
+        "Wipe one visible surface"
+      ],
+      "toolIds": [
+        "mf_color",
+        "apc",
+        "caddy",
+        "timer"
+      ],
+      "proNotes": [
+        "Hotels prioritize first-impression areas like entrances and corridors."
+      ]
+    },
+    {
+      "id": "F02",
+      "mode": "fresh",
+      "level": "core",
+      "title": "Living room surface sweep (tables + sofa area)",
+      "zoneId": "living_room",
+      "minutes": 7,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Collect cups/plates/trash",
+        "Fold blankets; arrange pillows",
+        "Put remotes in one spot"
+      ],
+      "toolIds": [
+        "laundry_basket",
+        "mf_color",
+        "caddy",
+        "timer"
+      ],
+      "proNotes": [
+        "Visual clutter strongly reduces perceived cleanliness."
+      ]
+    },
+    {
+      "id": "F03",
+      "mode": "fresh",
+      "level": "core",
+      "title": "Kitchen counters clear + wipe",
+      "zoneId": "kitchen",
+      "minutes": 7,
+      "frequency": "daily",
+      "energy": "med",
+      "steps": [
+        "Put dishes in sink/dishwasher",
+        "Clear counters",
+        "Spray and wipe counters"
+      ],
+      "toolIds": [
+        "mf_color",
+        "apc",
+        "caddy",
+        "timer"
+      ],
+      "proNotes": [
+        "Food areas are treated as high-risk zones in hospitality cleaning plans."
+      ]
+    },
+    {
+      "id": "F04",
+      "mode": "fresh",
+      "level": "core",
+      "title": "Kitchen sink reset (rinse + wipe + dry)",
+      "zoneId": "kitchen",
+      "minutes": 4,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Rinse sink",
+        "Wipe basin/faucet",
+        "Quick dry to remove water marks"
+      ],
+      "toolIds": [
+        "mf_color",
+        "apc",
+        "timer"
+      ],
+      "proNotes": [
+        "A dry, shiny sink is a strong 'clean signal' in hotels."
+      ]
+    },
+    {
+      "id": "F05",
+      "mode": "fresh",
+      "level": "core",
+      "title": "Trash out + bin reset",
+      "zoneId": "kitchen",
+      "minutes": 6,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Empty trash",
+        "Replace liner",
+        "Quick wipe bin rim"
+      ],
+      "toolIds": [
+        "liner",
+        "mf_color",
+        "apc",
+        "timer"
+      ],
+      "proNotes": [
+        "Odor control is central to perceived cleanliness in hospitality."
+      ]
+    },
+    {
+      "id": "F06",
+      "mode": "fresh",
+      "level": "core",
+      "title": "Bathroom sink + faucet quick clean",
+      "zoneId": "bathroom",
+      "minutes": 6,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Clear items",
+        "Wipe sink/faucet",
+        "Wipe counter edge"
+      ],
+      "toolIds": [
+        "mf_color",
+        "apc",
+        "timer"
+      ],
+      "proNotes": [
+        "Bathrooms require special attention in hotel hygiene standards."
+      ]
+    },
+    {
+      "id": "F07",
+      "mode": "fresh",
+      "level": "core",
+      "title": "Bathroom mirror quick wipe",
+      "zoneId": "bathroom",
+      "minutes": 3,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Light spray",
+        "Wipe in S-pattern",
+        "Buff dry"
+      ],
+      "toolIds": [
+        "mf_color",
+        "glass",
+        "timer"
+      ],
+      "proNotes": [
+        "Streak-free mirrors are a common cleanliness cue."
+      ]
+    },
+    {
+      "id": "F08",
+      "mode": "fresh",
+      "level": "core",
+      "title": "High-traffic floor pickup (crumbs/hair)",
+      "zoneId": "floors",
+      "minutes": 8,
+      "frequency": "daily",
+      "energy": "med",
+      "steps": [
+        "Quick sweep or vacuum main paths",
+        "Hit entryway + kitchen path",
+        "Do visible corners only"
+      ],
+      "toolIds": [
+        "vac",
+        "broom",
+        "timer"
+      ],
+      "proNotes": [
+        "Focus on guest-visible traffic paths first."
+      ]
+    },
+    {
+      "id": "F09",
+      "mode": "fresh",
+      "level": "core",
+      "title": "Bedroom reset (bed + 10 items away)",
+      "zoneId": "bedroom",
+      "minutes": 6,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Make bed (simple)",
+        "Put 10 items away or into hamper",
+        "Clear one surface"
+      ],
+      "toolIds": [
+        "laundry_basket",
+        "timer"
+      ],
+      "proNotes": [
+        "Beds and clear surfaces drive 'room-ready' perception."
+      ]
+    },
+    {
+      "id": "F10",
+      "mode": "fresh",
+      "level": "core",
+      "title": "Laundry mini-step (start 1 load OR fold 10 items)",
+      "zoneId": "laundry",
+      "minutes": 10,
+      "frequency": "weekly",
+      "energy": "med",
+      "steps": [
+        "Choose one: start a load OR fold 10 items",
+        "Stop at the timer"
+      ],
+      "toolIds": [
+        "laundry_basket",
+        "timer"
+      ],
+      "proNotes": [
+        "Micro-batching prevents laundry pile-ups without long sessions."
+      ]
+    },
+    {
+      "id": "H01",
+      "mode": "hotel5",
+      "level": "core",
+      "title": "High-touch points disinfect (handles, switches, remotes)",
+      "zoneId": "living_room",
+      "minutes": 8,
+      "frequency": "daily",
+      "energy": "med",
+      "steps": [
+        "Wipe high-touch points with disinfectant",
+        "Keep surface visibly wet for label contact time",
+        "Let air-dry (or per label)"
+      ],
+      "toolIds": [
+        "disinfect",
+        "wipes",
+        "mf_color",
+        "timer"
+      ],
+      "proNotes": [
+        "Hotel protocols prioritize high-touch surface disinfection (handles, switches, remotes).",
+        "Follow disinfectant label contact (dwell) time guidance."
+      ]
+    },
+    {
+      "id": "H02",
+      "mode": "hotel5",
+      "level": "core",
+      "title": "Bathroom: toilet full detail (inside + outside)",
+      "zoneId": "bathroom",
+      "minutes": 12,
+      "frequency": "daily",
+      "energy": "med",
+      "steps": [
+        "Apply cleaner; allow dwell time if required",
+        "Scrub bowl",
+        "Wipe exterior: tank→seat→base",
+        "Final polish on chrome"
+      ],
+      "toolIds": [
+        "brush_toilet",
+        "disinfect",
+        "mf_color",
+        "timer"
+      ],
+      "proNotes": [
+        "Bathrooms are heavily weighted in hotel hygiene programs.",
+        "Use correct dwell/contact time for disinfectants."
+      ]
+    },
+    {
+      "id": "H03",
+      "mode": "hotel5",
+      "level": "core",
+      "title": "Bathroom: shower quick prevention (squeegee + edges)",
+      "zoneId": "bathroom",
+      "minutes": 3,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Squeegee glass/walls",
+        "Wipe edges/drain area"
+      ],
+      "toolIds": [
+        "squeegee",
+        "mf_color",
+        "timer"
+      ],
+      "proNotes": [
+        "Frequent light prevention reduces buildup and saves time later."
+      ]
+    },
+    {
+      "id": "H04",
+      "mode": "hotel5",
+      "level": "core",
+      "title": "Kitchen: stovetop + knobs detail wipe",
+      "zoneId": "kitchen",
+      "minutes": 10,
+      "frequency": "daily",
+      "energy": "med",
+      "steps": [
+        "Degrease stovetop",
+        "Wipe knobs and front panel",
+        "Dry polish"
+      ],
+      "toolIds": [
+        "apc",
+        "mf_color",
+        "timer",
+        "magic"
+      ],
+      "proNotes": [
+        "Shiny fixtures and no grease film are luxury cues."
+      ]
+    },
+    {
+      "id": "H05",
+      "mode": "hotel5",
+      "level": "core",
+      "title": "Kitchen: sink and faucet polish (no water spots)",
+      "zoneId": "kitchen",
+      "minutes": 5,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Clean sink",
+        "Dry completely",
+        "Polish faucet with dry microfiber"
+      ],
+      "toolIds": [
+        "mf_color",
+        "apc",
+        "timer"
+      ],
+      "proNotes": [
+        "Hotels aim for water-spot-free chrome and sinks."
+      ]
+    },
+    {
+      "id": "H06",
+      "mode": "hotel5",
+      "level": "core",
+      "title": "Living room: symmetry reset (pillows/throws/curtains)",
+      "zoneId": "living_room",
+      "minutes": 6,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Align pillows evenly",
+        "Fold throw neatly",
+        "Straighten curtains/blinds"
+      ],
+      "toolIds": [
+        "timer"
+      ],
+      "proNotes": [
+        "Symmetry increases perceived luxury and calm."
+      ]
+    },
+    {
+      "id": "H07",
+      "mode": "hotel5",
+      "level": "core",
+      "title": "Bedroom: hotel bed presentation (crisp + aligned)",
+      "zoneId": "bedroom",
+      "minutes": 8,
+      "frequency": "daily",
+      "energy": "med",
+      "steps": [
+        "Smooth sheets",
+        "Align pillows",
+        "Clear bedside surfaces"
+      ],
+      "toolIds": [
+        "mf_color",
+        "timer"
+      ],
+      "proNotes": [
+        "Bed presentation is a key luxury signal in hospitality."
+      ]
+    },
+    {
+      "id": "H08",
+      "mode": "hotel5",
+      "level": "core",
+      "title": "Floors: vacuum lines in visible areas",
+      "zoneId": "floors",
+      "minutes": 12,
+      "frequency": "weekly",
+      "energy": "high",
+      "steps": [
+        "Vacuum main visible areas slowly for lines",
+        "Edge along baseboards"
+      ],
+      "toolIds": [
+        "vac",
+        "timer"
+      ],
+      "proNotes": [
+        "Visible vacuum lines are a classic luxury cue of fresh floors."
+      ]
+    },
+    {
+      "id": "H09",
+      "mode": "hotel5",
+      "level": "upgrade",
+      "title": "Dust high-to-low: tops, vents, frames",
+      "zoneId": "living_room",
+      "minutes": 12,
+      "frequency": "weekly",
+      "energy": "med",
+      "steps": [
+        "Dust tops of shelves/frames",
+        "Dust vents",
+        "Finish with visible surfaces"
+      ],
+      "toolIds": [
+        "extend_duster",
+        "mf_color",
+        "timer"
+      ],
+      "proNotes": [
+        "Clean high-to-low to prevent re-soiling."
+      ]
+    },
+    {
+      "id": "H10",
+      "mode": "hotel5",
+      "level": "upgrade",
+      "title": "Glass & mirrors perfect (streak-free standard)",
+      "zoneId": "living_room",
+      "minutes": 8,
+      "frequency": "weekly",
+      "energy": "med",
+      "steps": [
+        "Clean mirror/glass",
+        "Buff edges",
+        "Check in side-light for streaks"
+      ],
+      "toolIds": [
+        "glass",
+        "mf_color",
+        "timer"
+      ],
+      "proNotes": [
+        "Premium check: streak-free in angled light."
+      ]
+    },
+    {
+      "id": "H11",
+      "mode": "hotel5",
+      "level": "upgrade",
+      "title": "Baseboards/edges quick wipe (visible only)",
+      "zoneId": "floors",
+      "minutes": 10,
+      "frequency": "weekly",
+      "energy": "med",
+      "steps": [
+        "Wipe visible baseboards near entry/traffic paths",
+        "Spot remove scuffs"
+      ],
+      "toolIds": [
+        "mf_color",
+        "apc",
+        "magic",
+        "timer"
+      ],
+      "proNotes": [
+        "Edges/corners are inspection points in room checks."
+      ]
+    },
+    {
+      "id": "H12",
+      "mode": "hotel5",
+      "level": "upgrade",
+      "title": "Ventilation & subtle scent finish",
+      "zoneId": "living_room",
+      "minutes": 5,
+      "frequency": "daily",
+      "energy": "low",
+      "steps": [
+        "Ventilate 5–10 minutes if possible",
+        "Remove odor sources (trash, dishes)",
+        "Use light neutral scent if desired"
+      ],
+      "toolIds": [
+        "timer"
+      ],
+      "proNotes": [
+        "Ventilation + odor-source removal is more reliable than heavy fragrance."
+      ]
+    }
+  ],
+  "quickEssentials": {
+    "fresh": [
+      "Entryway reset (F01)",
+      "Living room surface sweep (F02)",
+      "Kitchen counters clear + wipe (F03)",
+      "Kitchen sink reset (F04)",
+      "Bathroom sink + mirror (F06 + F07)",
+      "High-traffic floors quick pass (F08)",
+      "Trash out + bin reset (F05)"
+    ],
+    "hotel5": [
+      "High-touch disinfect (H01)",
+      "Bathroom toilet detail (H02)",
+      "Bathroom shower squeegee (H03)",
+      "Kitchen stovetop + sink polish (H04 + H05)",
+      "Living room symmetry reset (H06)",
+      "Bedroom hotel bed presentation (H07)"
+    ]
+  },
+  "fastToolsAndTips": {
+    "fastTools": [
+      {
+        "tool": "Cordless vacuum",
+        "why": "Fast daily passes; reduces friction."
+      },
+      {
+        "tool": "Color-coded microfiber set",
+        "why": "Avoid cross-contamination; faster routine."
+      },
+      {
+        "tool": "Cleaning caddy",
+        "why": "Reduces walking time by keeping supplies together."
+      },
+      {
+        "tool": "Shower squeegee",
+        "why": "Prevents buildup in ~30 seconds."
+      },
+      {
+        "tool": "Extendable duster",
+        "why": "Cleans high areas without moving furniture."
+      },
+      {
+        "tool": "Timer (2/5/10 minutes)",
+        "why": "Bounded tasks increase completion."
+      }
+    ],
+    "quickProTips": [
+      {
+        "tip": "High-touch first",
+        "detail": "On busy days, disinfect handles/switches/remotes before polishing everything else."
+      },
+      {
+        "tip": "Top-to-bottom, clean-to-dirty",
+        "detail": "Dust high surfaces first; in bathrooms, clean toilet last."
+      },
+      {
+        "tip": "Respect contact/dwell time",
+        "detail": "Disinfectants may require surfaces to stay visibly wet for the label time."
+      },
+      {
+        "tip": "One-basket reset",
+        "detail": "Collect clutter into one basket; put away later."
+      },
+      {
+        "tip": "Dry polish",
+        "detail": "Finish sinks/faucets with a dry microfiber for instant hotel look."
+      },
+      {
+        "tip": "Traffic paths rule",
+        "detail": "If short on time, clean visible floor paths first."
+      }
+    ]
+  }
+}
