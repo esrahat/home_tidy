@@ -126,11 +126,15 @@ class AppProvider with ChangeNotifier {
   double getProgressForMode(String mode) {
     if (_preferences == null) return 0.0;
     
-    // Map 'hotel' preference to 'hotel5' in tasks
-    final taskMode = mode == 'hotel' ? 'hotel5' : mode;
-    
+    // The catalogue spells the premium mode 'hotel5' (assets/data/tasks.json)
+    // or 'hotel' (SeedData fallback); normalise both sides so progress counts
+    // either way.
+    final taskMode = TaskMatcher.normalizeMode(mode);
+
     // Get all tasks for this mode
-    final modeTasks = _tasks.where((task) => task.category == taskMode).toList();
+    final modeTasks = _tasks
+        .where((task) => TaskMatcher.normalizeMode(task.category) == taskMode)
+        .toList();
     if (modeTasks.isEmpty) return 0.0;
     
     // Get tasks completed recently (within last 7 days)
