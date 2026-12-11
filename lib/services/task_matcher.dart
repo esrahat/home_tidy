@@ -6,6 +6,112 @@ import '../utils/time_window.dart';
 
 /// Service for matching tasks to user's current context
 class TaskMatcher {
+  /// Canonical name for a cleaning mode.
+  ///
+  /// The task catalogue is seeded from two sources that spell the premium mode
+  /// differently: `assets/data/tasks.json` uses `hotel5`, while the hardcoded
+  /// [SeedData] fallback uses `hotel`. User preferences store `hotel`.
+  /// Normalising both sides means hotel mode matches whichever catalogue the
+  /// device happens to have been seeded from.
+  static String normalizeMode(String mode) =>
+      (mode == 'hotel5' || mode == 'hotel') ? 'hotel' : mode;
+
+  /// Most recent completion of [task], or null if it has never been done.
+  static DateTime? _lastCompletedAt(
+    Task task,
+    List<TaskCompletion> recentCompletions,
+  ) {
+    DateTime? latest;
+    for (final completion in recentCompletions) {
+      if (completion.taskId != task.id) continue;
+      if (latest == null || completion.completedAt.isAfter(latest)) {
+        latest = completion.completedAt;
+      }
+    }
+    return latest;
+  }
+
+  /// True when [task] was done recently enough that it should not be offered
+  /// again yet. Applied to every candidate, including fallbacks, so a task can
+  /// never be suggested moments after the user completed it.
+  static bool _isResting(
+    Task task,
+    List<TaskCompletion> recentCompletions,
+    DateTime now,
+  ) {
+    final lastCompletion = _lastCompletedAt(task, recentCompletions);
+    if (lastCompletion == null) return false;
+
+    // Done today? Don't show it again today.
+    if (now.difference(lastCompletion).inDays == 0) return true;
+
+    // Otherwise respect the task's own cooldown.
+    return now.difference(lastCompletion).inHours < task.cooldownHours;
+  }
+
+  /// Rank a candidate by urgency and the user's priorities.
+  static double _scoreTask(Task task, Zone zone, UserPreferences preferences) {
+    double score = 0.0;
+
+    // Priority zone bonus
+    if (preferences.priorityZones.contains(zone.id)) {
+      score += 30.0;
+    }
+
+    // Urgency bonus (lower freshness = higher urgency)
+    score += (100 - zone.currentFreshness) * 0.5;
+
+    // Impact score
+    score += task.impactScore * 0.3;
+
+    // Priority bonus
+    score += (4 - zone.priority) * 10.0;
+
+    return score;
+  }
+
+  /// Highest-scoring task in [candidates], or null if there are none.
+  static Task? _bestOf(
+    List<Task> candidates,
+    List<Zone> zones,
+    UserPreferences preferences,
+  ) {
+    Task? best;
+    double bestScore = double.negativeInfinity;
+
+    for (final task in candidates) {
+      final zone = zones.where((z) => z.id == task.zoneId).toList();
+      if (zone.isEmpty) continue; // orphaned task; skip rather than throw
+      final score = _scoreTask(task, zone.first, preferences);
+      if (score > bestScore) {
+        bestScore = score;
+        best = task;
+      }
+    }
+
+    return best;
+  }
+
+  /// Tasks that belong to the user's mode, fit the time they have, and are not
+  /// resting after a recent completion.
+  static List<Task> _eligibleTasks({
+    required List<Task> allTasks,
+    required UserPreferences preferences,
+    required List<TaskCompletion> recentCompletions,
+    required DateTime now,
+  }) {
+    final userMode = normalizeMode(preferences.mode);
+    return allTasks.where((task) {
+      if (normalizeMode(task.category) != userMode) return false;
+      if (task.minutes < preferences.preferredMinutesMin ||
+          task.minutes > preferences.preferredMinutesMax) {
+        return false;
+      }
+      if (_isResting(task, recentCompletions, now)) return false;
+      return true;
+    }).toList();
+  }
+
   /// Find the best task for the user right now
   static Task? findBestTask({
     required List<Task> allTasks,
@@ -13,99 +119,32 @@ class TaskMatcher {
     required UserPreferences preferences,
     required List<TaskCompletion> recentCompletions,
     String? currentWindow,
+    DateTime? now,
   }) {
-    // Filter tasks by mode (fresh vs hotel5)
-    final modeTasks = allTasks.where((task) {
-      // Map 'hotel' preference to 'hotel5' in tasks
-      final taskMode = task.category;
-      final userMode = preferences.mode == 'hotel' ? 'hotel5' : preferences.mode;
-      return taskMode == userMode;
-    }).toList();
+    final moment = now ?? DateTime.now();
     final window = currentWindow ?? TimeWindow.getCurrentWindow();
     final userEnergy = preferences.energyByWindow[window] ?? 'medium';
 
-    // Filter tasks by availability
-    final availableTasks = modeTasks.where((task) {
-      // Check if task is in cooldown
-      final lastCompletion = recentCompletions
-          .where((c) => c.taskId == task.id)
-          .fold<DateTime?>(
-            null,
-            (latest, completion) => latest == null ||
-                    completion.completedAt.isAfter(latest)
-                ? completion.completedAt
-                : latest,
-          );
+    final eligible = _eligibleTasks(
+      allTasks: allTasks,
+      preferences: preferences,
+      recentCompletions: recentCompletions,
+      now: moment,
+    );
 
-      if (lastCompletion != null) {
-        final hoursSince = DateTime.now().difference(lastCompletion).inHours;
-        // Don't show tasks completed today - always exclude them from best task
-        final daysSince = DateTime.now().difference(lastCompletion).inDays;
-        if (daysSince == 0) {
-          return false; // Task completed today - never show again today
-        }
-        // Also check cooldown for tasks completed in previous days
-        if (hoursSince < task.cooldownHours) {
-          return false; // Task still in cooldown
-        }
-      }
+    if (eligible.isEmpty) return null;
 
-      // Check time window availability
-      if (!preferences.selectedWindows.contains(window)) {
-        return false;
-      }
-
-      // Check energy match
-      if (task.energy != userEnergy) {
-        return false;
-      }
-
-      // Check time preference
-      if (task.minutes < preferences.preferredMinutesMin ||
-          task.minutes > preferences.preferredMinutesMax) {
-        return false;
-      }
-
-      return true;
-    }).toList();
-
-    if (availableTasks.isEmpty) {
-      // Fallback: try any energy level in the same mode
-      final fallbackTasks = modeTasks
-          .where((task) =>
-              task.minutes >= preferences.preferredMinutesMin &&
-              task.minutes <= preferences.preferredMinutesMax)
-          .toList();
-      return fallbackTasks.isNotEmpty ? fallbackTasks.first : null;
+    // Preferred: the current window is one the user opted into, and the task
+    // matches the energy they have in that window.
+    if (preferences.selectedWindows.contains(window)) {
+      final matchingEnergy =
+          eligible.where((task) => task.energy == userEnergy).toList();
+      final best = _bestOf(matchingEnergy, zones, preferences);
+      if (best != null) return best;
     }
 
-    // Score tasks based on urgency and priority
-    final scoredTasks = availableTasks.map((task) {
-      final zone = zones.firstWhere((z) => z.id == task.zoneId);
-      double score = 0.0;
-
-      // Priority zone bonus
-      if (preferences.priorityZones.contains(zone.id)) {
-        score += 30.0;
-      }
-
-      // Urgency bonus (lower freshness = higher urgency)
-      final freshness = zone.currentFreshness;
-      score += (100 - freshness) * 0.5;
-
-      // Impact score
-      score += task.impactScore * 0.3;
-
-      // Priority bonus
-      score += (4 - zone.priority) * 10.0;
-
-      return MapEntry(task, score);
-    }).toList();
-
-    // Sort by score descending
-    scoredTasks.sort((a, b) => b.value.compareTo(a.value));
-
-    return scoredTasks.isNotEmpty ? scoredTasks.first.key : null;
+    // Fallback: any eligible task, still cooldown-aware.
+    return _bestOf(eligible, zones, preferences);
   }
 
   /// Get alternative tasks (for swap feature)
@@ -116,19 +155,30 @@ class TaskMatcher {
     required List<TaskCompletion> recentCompletions,
     required Task currentTask,
     int limit = 3,
+    DateTime? now,
   }) {
-    // Filter by mode (map 'hotel' to 'hotel5')
-    final userMode = preferences.mode == 'hotel' ? 'hotel5' : preferences.mode;
-    final modeTasks = allTasks.where((task) => task.category == userMode).toList();
-    
-    final alternatives = modeTasks
-        .where((task) =>
-            task.id != currentTask.id &&
-            task.minutes >= preferences.preferredMinutesMin &&
-            task.minutes <= preferences.preferredMinutesMax)
-        .take(limit)
-        .toList();
+    final moment = now ?? DateTime.now();
 
-    return alternatives;
+    final alternatives = _eligibleTasks(
+      allTasks: allTasks,
+      preferences: preferences,
+      recentCompletions: recentCompletions,
+      now: moment,
+    ).where((task) => task.id != currentTask.id).toList();
+
+    // Offer the most worthwhile swaps first, not whichever came back first.
+    alternatives.sort((a, b) {
+      final zoneA = zones.where((z) => z.id == a.zoneId).toList();
+      final zoneB = zones.where((z) => z.id == b.zoneId).toList();
+      final scoreA = zoneA.isEmpty
+          ? double.negativeInfinity
+          : _scoreTask(a, zoneA.first, preferences);
+      final scoreB = zoneB.isEmpty
+          ? double.negativeInfinity
+          : _scoreTask(b, zoneB.first, preferences);
+      return scoreB.compareTo(scoreA);
+    });
+
+    return alternatives.take(limit).toList();
   }
 }

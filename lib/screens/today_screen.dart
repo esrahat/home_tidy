@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
 import '../theme/app_theme.dart';
+import '../services/task_matcher.dart';
 import '../utils/time_window.dart';
 import '../widgets/task_card.dart';
 import '../widgets/quick_mode_card.dart';
@@ -284,8 +285,9 @@ class _TodayScreenState extends State<TodayScreen> {
                               orElse: () => provider.tasks.first,
                             );
                           })
-                          .where((task) => task.category == preferences.mode || 
-                                (preferences.mode == 'hotel' && task.category == 'hotel5'))
+                          .where((task) =>
+                              TaskMatcher.normalizeMode(task.category) ==
+                              TaskMatcher.normalizeMode(preferences.mode))
                           .toList();
                       
                       return QuickEssentialsSection(
